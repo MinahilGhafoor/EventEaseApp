@@ -1,0 +1,26 @@
+@* 
+===========================================
+Component: EventCard.razor
+Purpose: Reusable card to display event info
+Features:
+- Name
+- Date
+- Location
+- View Details button
+===========================================
+*@
+
+@using EventEaseApp.Models
+
+
+<div class="event-card">
+    <strong>@Event?.Name</strong><br />
+    📅 @Event?.Date.ToString("MMMM dd, yyyy")<br />
+    📍 @Event?.Location<br />
+        <button @onclick="() => OnViewDetails.InvokeAsync(Event?.Id ?? 0)">View Details</button>
+</div>
+
+@code {
+    [Parameter] public Event? Event { get; set; }
+    [Parameter] public EventCallback<int> OnViewDetails { get; set; }
+}

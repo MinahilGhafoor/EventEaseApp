@@ -1,0 +1,43 @@
+@* 
+===========================================
+Component: EventList.razor
+Purpose: Homepage to browse upcoming events
+Features:
+- 🏷️ Name
+- 📅 Date
+- 📍 Location
+- "View Details" button linking to EventDetails.razor
+===========================================
+*@
+
+
+@page "/events"
+@using EventEaseApp.Models
+
+@inject NavigationManager Navigation
+
+<h1>Welcome to EventEaseApp 🎉</h1>
+<p>Plan, explore, and register for events with ease!</p>
+
+
+
+<h2>Upcoming Events</h2>
+
+<Virtualize Items="@events" Context="eventItem">
+    <EventCard Event="@eventItem" OnViewDetails="ViewDetails" />
+</Virtualize>
+
+@code 
+{
+    void ViewDetails(int id)
+    {
+        Navigation.NavigateTo($"/eventdetails/{id}");
+    }
+
+    List<Event> events = new List<Event>
+    {
+        new Event { Id = 4, Name = "Cosmic Bowling Night", Date = new DateTime(2025, 10, 18), Location = "Las Vegas" },
+        new Event { Id = 5, Name = "Outdoor Movie Marathon", Date = new DateTime(2025, 11, 2), Location = "Austin" },
+        new Event { Id = 6, Name = "Giant Board Game Festival", Date = new DateTime(2025, 12, 6), Location = "Seattle" }
+    };
+}

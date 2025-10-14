@@ -1,0 +1,64 @@
+@* 
+===========================================
+Component: EventDetails.razor
+Purpose: Show full info for a selected event
+Features:
+- Description
+- Time
+- Venue
+- "Register Now" button linking to EventRegistration.razor
+===========================================
+*@
+
+@page "/eventdetails/{EventId:int}"
+@using EventEaseApp.Models
+
+@inject NavigationManager Navigation
+
+@if (selectedEvent != null)
+{
+    <h1>@selectedEvent.Name</h1>
+    <p><strong>Date:</strong> @selectedEvent.Date.ToString("MMMM dd, yyyy")</p>
+    <p><strong>Time:</strong> @selectedEvent.Time</p>
+    <p><strong>Location:</strong> @selectedEvent.Location</p>
+    <p><strong>Description:</strong> @selectedEvent.Description</p>
+    <button @onclick="GoToRegistration">Register Now</button>
+}
+else
+{
+    <p>❌ Event not found. Please go back and try again.</p>
+    <button @onclick="GoBack">← Back to Events</button>
+
+}
+
+
+@code
+{
+    [Parameter]
+    public int EventId { get; set; }
+    Event? selectedEvent;
+
+    List<Event> events = new List<Event>
+    {
+        new Event { Id = 4, Name = "Cosmic Bowling Night", Date = new DateTime(2025, 10, 18), Location = "Las Vegas", Time = "7:00 PM", Description = "Glow-in-the-dark bowling with music and snacks!" },
+        new Event { Id = 5, Name = "Outdoor Movie Marathon", Date = new DateTime(2025, 11, 2), Location = "Austin", Time = "6:30 PM", Description = "Watch classic films under the stars with cozy blankets." },
+        new Event { Id = 6, Name = "Giant Board Game Festival", Date = new DateTime(2025, 12, 6), Location = "Seattle", Time = "1:00 PM", Description = "Life-sized board games, team challenges, and prizes!" }
+    };
+
+    protected override void OnInitialized()
+    {
+        selectedEvent = events.FirstOrDefault(e => e.Id == EventId);
+    }
+
+    void GoToRegistration()
+    {
+        Navigation.NavigateTo("/eventregistration");
+    }
+
+    void GoBack()
+    {
+        Navigation.NavigateTo("/events");
+    }
+
+
+}

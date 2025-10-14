@@ -1,0 +1,89 @@
+@* 
+===========================================
+Component: EventRegistration.razor
+Purpose: Let users sign up for an event
+Features:
+- Name
+- Email
+- Number of guests
+- Submit button with confirmation message
+===========================================
+*@
+
+@page "/register"
+@using System.ComponentModel.DataAnnotations
+
+
+<h1>Register for the Event</h1>
+
+@if (isSubmitted)
+{
+    <p>✅ Thank you, @name! Your registration is confirmed.</p>
+}
+else
+{
+    @if (!string.IsNullOrEmpty(invalidMessage))
+    {
+        <p style="color:red">@invalidMessage</p>
+    }
+    <EditForm Model="@registration" OnValidSubmit="HandleSubmit" OnInvalidSubmit="HandleInvalidSubmit">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <div>
+            <label>Name:</label>
+            <InputText @bind-Value="registration.Name" placeholder="Enter your full name" />
+            <ValidationMessage For="@(() => registration.Name)" />
+        </div>
+
+        <div>
+            <label>Email:</label>
+            <InputText @bind-Value="registration.Email" placeholder="you@example.com" />
+            <ValidationMessage For="@(() => registration.Email)" />
+        </div>
+
+        <div>
+            <label>Number of Guests:</label>
+            <InputNumber @bind-Value="registration.Guests" placeholder="e.g. 2" />
+            <ValidationMessage For="@(() => registration.Guests)" />
+        </div>
+
+        <button type="submit">Submit</button>
+    </EditForm>
+}
+
+@code {
+    bool isSubmitted = false;
+    string? name;
+
+    string? invalidMessage;
+
+    class Registration
+    {
+        [Required]
+        public string? Name { get; set; }
+
+        [Required]
+        [EmailAddress]
+        public string? Email { get; set; }
+
+        [Range(1, 10)]
+        public int? Guests { get; set; }
+    }
+
+    Registration registration = new();
+
+    void HandleSubmit()
+    {
+        isSubmitted = true;
+        name = registration.Name;
+    }
+
+    void HandleInvalidSubmit()
+    {
+        isSubmitted = false;
+        // Show a message to the user for invalid submit
+        // You can use a local variable to display the message in the UI
+        invalidMessage = "❌ Please correct the errors and try again.";
+    }
+}
